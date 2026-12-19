@@ -2,11 +2,9 @@
 
 RepoForge is a local-first repository health and cleanup dashboard. It makes active projects, experiments, upstream mirrors, CI state, and cleanup candidates understandable without performing destructive actions.
 
-## Open from iPhone or PC — works now
+## Dashboard and reports
 
-These links work from a phone or computer without an Ubuntu session:
-
-- **[Live public dashboard](https://repoforge-dashboard.vercel.app/)** · **[DragonHub status page](https://repoforge-dashboard.vercel.app/dragonhub.html)** — deployed on Vercel, with verified progress, remaining milestones and all loaded public projects available through Show more.
+- [RepoForge dashboard](https://repoforge-dashboard.vercel.app/) · [DragonHub status](https://repoforge-dashboard.vercel.app/dragonhub.html) — browse the published project snapshot. Check the report date before comparing it with GitHub.
 - **[Public project hub / repository list](https://github.com/HenricHuntsman?tab=repositories)** — browse code, history and public projects.
 - **[Cloud progress reports](https://github.com/HenricHuntsman/repo-manager-ultimate/actions/workflows/cloud-continuity.yml)** — run/view the read-only status scan; its completed runs include a short report and downloadable JSON.
 - **[Shared programming queue](https://github.com/HenricHuntsman/repo-manager-ultimate/issues/13)** — keep next actions in one place.
