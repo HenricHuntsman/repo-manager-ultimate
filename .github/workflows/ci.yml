@@ -32,6 +32,8 @@ jobs:
           node --check public/dragonhub.js
       - name: Build dashboard
         run: npm run build
+      - name: Check desktop archive and file patterns
+        run: node scripts/check-archive.mjs
       - name: Run tests
         run: npm test
       - name: Test diagnostics, DragonHub exporter and offline Git recovery

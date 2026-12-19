@@ -103,8 +103,15 @@ Packages are written to `release/`. These development packages are currently uns
 ## Validate
 
 ```bash
+npm ci
 npm run build
+node scripts/check-archive.mjs
+npm test
+python3 -m unittest discover -s tests
+npm audit --audit-level=high
 ```
+
+The [archive check](scripts/check-archive.mjs) tests the packaging file patterns, creates a temporary ASAR from the dashboard and verifies that its HTML matches the build output.
 
 ## Planned next steps
 
@@ -122,5 +129,7 @@ See the [project and folder guide](docs/PROJECT-GUIDE.md) for preserved material
 
 ## Qualification status
 
-The merged toolchain repair passed [main CI](https://github.com/HenricHuntsman/repo-manager-ultimate/actions/runs/41307981671) and [Linux package qualification](https://github.com/HenricHuntsman/repo-manager-ultimate/actions/runs/41307981652). It built AppImage/deb packages and captured the sandboxed Electron source entry under offline Xvfb. Ubuntu installation, upgrade/rollback and physical-GPU acceptance remain open. The 20 December 2026 lockfile check reported 12 moderate findings and no high or critical findings. The project pins `tar` 8.1.10 for the packaging toolchain. Recheck Linux packaging after dependency changes. Run `npm audit --audit-level=high` for current results. Treat version 0.7 as a development version; RC/RTM readiness has not been established. Use the committed lockfile with npm ci.
+The merged toolchain repair passed [main CI](https://github.com/HenricHuntsman/repo-manager-ultimate/actions/runs/41307981671) and [Linux package qualification](https://github.com/HenricHuntsman/repo-manager-ultimate/actions/runs/41307981652). It built AppImage/deb packages and captured the sandboxed Electron source entry under offline Xvfb. Ubuntu installation, upgrade/rollback and physical-GPU acceptance remain open. Use the committed lockfile with Node 22.12+ or Node 24. On 20 December 2026 the full npm audit reported eight moderate findings and no high or critical findings. The production-only audit reported zero findings. The remaining chain runs through the Windows installer’s temporary-file cleanup dependency. Avoid forcing a newer glob API into the callback-based cleanup code.
+
+The packaging overrides select ASAR 4.3.4, minimatch 11.0.19 for consumers of versions 9 and 10, semver 7.8.6 for version 7 consumers and tar 8.1.10. Recheck [Linux package qualification](https://github.com/HenricHuntsman/repo-manager-ultimate/actions/workflows/linux-package-qualification.yml) after changing these versions. Version 0.7 remains a development build.
 

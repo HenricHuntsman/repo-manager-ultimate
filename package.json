@@ -24,6 +24,7 @@
     "vite": "^7.0.0"
   },
   "devDependencies": {
+    "@electron/asar": "4.3.4",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
@@ -33,6 +34,7 @@
     "electron": "^45.2.1",
     "electron-builder": "^26.0.12",
     "jsdom": "^26.1.0",
+    "minimatch": "11.0.19",
     "vitest": "^5.0.5"
   },
   "main": "electron/main.cjs",
@@ -75,6 +77,10 @@
     "url": "https://github.com/HenricHuntsman"
   },
   "overrides": {
-    "tar": "8.1.10"
+    "tar": "8.1.10",
+    "semver@7": "7.8.6",
+    "minimatch@9": "11.0.19",
+    "minimatch@10": "11.0.19",
+    "@electron/asar": "4.3.4"
   }
 }
