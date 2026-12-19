@@ -1,3 +1,4 @@
+import { pushDay } from "./activity";
 import type { Health, RepoKind, Repository } from "./types";
 
 const API_ROOT = "https://api.github.com";
@@ -77,10 +78,7 @@ function mapRepository(repo: GitHubRepository): Repository {
     health: score(repo, kind),
     // GitHub open_issues_count includes issues and PRs; it is NOT an exact PR count.
     openPulls: null,
-    lastActivity: Number.isFinite(Date.parse(repo.pushed_at || ""))
-      ? new Intl.DateTimeFormat("en-AU", {
-        day: "numeric", month: "short", year: "numeric",
-      }).format(new Date(repo.pushed_at)) : "Unknown",
+    lastActivity: pushDay(repo.pushed_at),
     checks: repo.archived ? "Repository archived" : "Public metadata only; CI not verified",
     recommendation: recommendation(repo, kind),
     htmlUrl: repo.html_url,
@@ -203,7 +201,7 @@ export async function inspectRepository(owner: string, name: string, token?: str
         workflowUrl: Number.isSafeInteger(selected.id) && selected.id! > 0
           ? `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/actions/runs/${selected.id}` : undefined,
         workflowUpdatedAt: Number.isFinite(updated)
-          ? new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "short", year: "numeric" }).format(new Date(updated)) : undefined,
+          ? new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Melbourne", day: "numeric", month: "short", year: "numeric" }).format(new Date(updated)) : undefined,
         message: `Latest results for ${latest.length} workflow${latest.length === 1 ? "" : "s"} on ${branch}: ${passed.length} passed, ${failed.length} failed, ${pending.length} pending, ${latest.length - passed.length - failed.length - pending.length} skipped or unavailable. Run history is not proof of current HEAD.` +
           (incomplete ? " Window incomplete: only the latest 50 runs were inspected." : ""),
       };

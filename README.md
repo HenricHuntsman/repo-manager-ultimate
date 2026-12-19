@@ -2,6 +2,12 @@
 
 RepoForge is a local-first repository health and cleanup dashboard. It makes active projects, experiments, upstream mirrors, CI state, and cleanup candidates understandable without performing destructive actions.
 
+## Find recent changes
+
+Filter repositories by the date of their last push in Melbourne. Choose a month, a Monday-starting week or a day, then narrow the list by project type or search text. Switching periods clears the date selection.
+
+The [November and December calendar](https://github.com/HenricHuntsman/HenricHuntsman/blob/main/docs/ACTIVITY-CHECK-2026-12-20.md) counts commits on default branches and links to files changed since 9 December. The dashboard uses GitHub’s most recent push timestamp, which can include another branch.
+
 ## Dashboard and reports
 
 - [RepoForge dashboard](https://repoforge-dashboard.vercel.app/) · [DragonHub status](https://repoforge-dashboard.vercel.app/dragonhub.html) — browse the published project snapshot. Check the report date before comparing it with GitHub.

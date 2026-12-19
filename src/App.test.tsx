@@ -75,6 +75,20 @@ describe("public Colab workbench access", () => {
     expect(screen.getByRole("link", { name: /browse the public catalogue/i })).toHaveAttribute("href",
       "https://github.com/HenricHuntsman/HenricHuntsman/blob/main/docs/PUBLIC-REPOSITORIES-2026-12-20.md");
   });
+  it("filters last pushes by calendar day and clears the choice on regrouping", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<App />);
+    await user.selectOptions(screen.getByLabelText("Group pushes by"), "day");
+    const day = repositories[0].lastActivity;
+    await user.selectOptions(screen.getByLabelText("Last push period"), day);
+    expect(container.querySelectorAll(".repoCard")).toHaveLength(
+      repositories.filter(repo => repo.lastActivity === day).length,
+    );
+    await user.selectOptions(screen.getByLabelText("Group pushes by"), "week");
+    expect(screen.getByLabelText("Last push period")).toHaveValue("");
+    expect(container.querySelectorAll(".repoCard")).toHaveLength(repositories.length);
+  });
+
   it("offers an optional temporary Colab build without implying always-on hosting", () => {
     render(<App />);
     expect(screen.getByRole("region", { name: "Free Colab development workbench" })).toBeInTheDocument();

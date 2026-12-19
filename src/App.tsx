@@ -1,3 +1,4 @@
+import { periodKey, periodLabel, type Period } from "./activity";
 import { useMemo, useState } from "react";
 import { repositories as seededRepositories, snapshotCheckedAt } from "./data";
 import { CompareAndExport } from "./CompareAndExport";
@@ -28,6 +29,8 @@ function App() {
   const [repositories, setRepositories] = useState<Repository[]>(
     () => cachedPublic?.repositories ?? seededRepositories,
   );
+  const [period, setPeriod] = useState<Period>("month");
+  const [selectedDate, setSelectedDate] = useState("");
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<RepoKind | "all">("all");
   const [scanning, setScanning] = useState(false);
@@ -47,6 +50,7 @@ function App() {
     try {
       const live = await scanPublicRepositories(OWNER, token);
       setRepositories(live);
+      setSelectedDate("");
       if (PUBLIC_HOSTED) savePublicCache(live);
       setLastScan(new Date());
       setScanMessage(`Live scan complete: ${live.length} public repositories loaded.`);
@@ -78,6 +82,9 @@ function App() {
     }
   };
 
+  const periods = useMemo(() => Array.from(new Set(repositories
+    .map(repo => periodKey(repo.lastActivity, period)).filter(Boolean))).sort().reverse(),
+    [period, repositories]);
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return repositories.filter((repo) => {
@@ -87,9 +94,10 @@ function App() {
         repo.name.toLowerCase().includes(needle) ||
         repo.description.toLowerCase().includes(needle) ||
         repo.language.toLowerCase().includes(needle);
-      return matchesKind && matchesQuery;
+      return matchesKind && matchesQuery &&
+        (!selectedDate || periodKey(repo.lastActivity, period) === selectedDate);
     });
-  }, [kind, query, repositories]);
+  }, [kind, query, repositories, period, selectedDate]);
 
   const healthy = repositories.filter((repo) => repo.health === "healthy").length;
   const attention = repositories.length - healthy;
@@ -205,6 +213,25 @@ function App() {
             </div>
           </div>
 
+          <div className="activityDates">
+            <span>Last push · Melbourne</span>
+            <select aria-label="Group pushes by" value={period} onChange={event => {
+              setPeriod(event.target.value as Period);
+              setSelectedDate("");
+            }}>
+              <option value="month">Month</option>
+              <option value="week">Week starting Monday</option>
+              <option value="day">Day</option>
+            </select>
+            <select aria-label="Last push period" value={selectedDate}
+              onChange={event => setSelectedDate(event.target.value)}>
+              <option value="">All dates</option>
+              {periods.map(key => <option key={key} value={key}>{periodLabel(key, period)}</option>)}
+            </select>
+            <a href="https://github.com/HenricHuntsman/HenricHuntsman/blob/main/docs/ACTIVITY-CHECK-2026-12-20.md"
+              target="_blank" rel="noopener noreferrer">Commit calendar and changed files ↗</a>
+          </div>
+
           <div className="tableHeader">
             <div><h2>Repository activity and CI</h2><p>{filtered.length} result{filtered.length === 1 ? "" : "s"}</p></div>
             <span className="safeBadge">Read-only safe mode</span>
@@ -223,7 +250,7 @@ function App() {
                 <p>{repo.description}</p>
                 <dl>
                   <div><dt>Language</dt><dd>{repo.language}</dd></div>
-                  <div><dt>Last activity</dt><dd>{repo.lastActivity}</dd></div>
+                  <div><dt>Last push</dt><dd>{repo.lastActivity}</dd></div>
                   <div><dt>Signal</dt><dd>{repo.checks}</dd></div>
                   {repo.sizeKb !== undefined && <div><dt>Repository size</dt><dd>{repo.sizeKb.toLocaleString()} KB</dd></div>}
                 </dl>
@@ -262,7 +289,7 @@ function App() {
           {filtered.length === 0 && (
             <div className="emptyState">
               <strong>No repositories match this view.</strong>
-              <button type="button" onClick={() => { setQuery(""); setKind("all"); }}>Reset filters</button>
+              <button type="button" onClick={() => { setQuery(""); setKind("all"); setSelectedDate(""); }}>Reset filters</button>
             </div>
           )}
         </section>

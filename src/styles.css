@@ -140,3 +140,8 @@ footer { text-align:center;color:#5d728e;padding:30px;font-size:12px; }
 .freeTools>small{display:block;margin-top:16px;color:#7f94af;line-height:1.6;}
 @media(max-width:900px){.toolCards{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:580px){.freeTools{padding:15px}.toolCards{grid-template-columns:1fr}.toolHead{display:block}.toolHead .safeBadge{display:inline-block;margin-top:12px}}
+
+.activityDates { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; color:#b2c4dc; font-size:14px; }
+.activityDates select { max-width:100%; padding:9px 12px; border-radius:8px; border:1px solid #29415e; background:#091726; color:#dbe7f5; font:inherit; }
+.activityDates a { color:#97b8ff; text-underline-offset:3px; }
+.activityDates :focus-visible { outline:2px solid #97b8ff; outline-offset:3px; }
