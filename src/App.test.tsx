@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
+import { repositories } from "./data";
 import { scanPublicRepositories } from "./github";
 
 vi.mock("./github", () => ({
@@ -61,13 +62,18 @@ describe("session-only token UI", () => {
 });
 
 describe("public Colab workbench access", () => {
-  it("starts from a dated public snapshot with the latest project update", () => {
+  it("starts from a dated public snapshot with the current catalogue", () => {
     render(<App />);
-    expect(screen.getByText("Showing 35 public repositories checked 2 November 2026. Run a live scan to refresh.")).toBeInTheDocument();
+    expect(screen.getByText("Showing 49 selected public repositories checked 20 December 2026. Run a live scan to refresh.")).toBeInTheDocument();
     expect(screen.queryByText("Test-New-")).not.toBeInTheDocument();
     expect(screen.queryByText("nEW-tEST")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /read the latest project update/i })).toHaveAttribute("href",
-      "https://github.com/HenricHuntsman/HenricHuntsman/blob/main/docs/ACTIVITY-CHECK-2026-11-01.md");
+    expect(new Set(repositories.map(repo => repo.name)).size).toBe(49);
+    for (const repo of repositories) {
+      expect(repo.htmlUrl).toBe(`https://github.com/HenricHuntsman/${repo.name}`);
+      expect(repo.checks).toMatch(/^[a-f0-9]{8} · /);
+    }
+    expect(screen.getByRole("link", { name: /browse the public catalogue/i })).toHaveAttribute("href",
+      "https://github.com/HenricHuntsman/HenricHuntsman/blob/main/docs/PUBLIC-REPOSITORIES-2026-12-20.md");
   });
   it("offers an optional temporary Colab build without implying always-on hosting", () => {
     render(<App />);

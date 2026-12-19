@@ -14,7 +14,7 @@ RepoForge is a local-first repository health and cleanup dashboard. It makes act
 
 Optional GitHub Pages publishing requires **Settings → Pages → Source: GitHub Actions**, then a manual run of **Free RepoForge website** on `main`. [Instructions](docs/FREE-WEB-HOSTING.md). No GitHub token or private repo content belongs on public hosting. Public status checks **do not** train models, run local Ollama, or automatically fix code.
 
-The [2 November activity and missing-work report](https://github.com/HenricHuntsman/HenricHuntsman/blob/main/docs/ACTIVITY-CHECK-2026-11-02.md) records the 35-public-project snapshot and separates captured-HEAD CI from older history. Importing a local DragonHub JSON records HTTP observations only; authenticated Forgejo/MCP access and a real ChatGPT tool read need separate verification.
+The [20 December catalogue](https://github.com/HenricHuntsman/HenricHuntsman/blob/main/docs/PUBLIC-REPOSITORIES-2026-12-20.md) covers 49 selected public repositories. Each bundled signal summarises up to 30 GitHub Actions runs for the displayed commit. Activity labels reflect push dates. Use a live scan to refresh the list and inspect individual projects for current results. Importing a local DragonHub JSON records HTTP observations only; authenticated Forgejo/MCP access and a real ChatGPT tool read need separate verification.
 
 ---
 ## Version 0.7

@@ -33,7 +33,7 @@ function App() {
   const [scanning, setScanning] = useState(false);
   const [scanMessage, setScanMessage] = useState(() => cachedPublic
     ? `Showing browser-cached public data from ${new Date(cachedPublic.scannedAt).toLocaleString("en-AU")}. Run a scan to refresh.`
-    : `Showing ${seededRepositories.length} public repositories checked ${snapshotCheckedAt}. Run a live scan to refresh.`);
+    : `Showing ${seededRepositories.length} selected public repositories checked ${snapshotCheckedAt}. Run a live scan to refresh.`);
   const [scanError, setScanError] = useState(false);
   const [lastScan, setLastScan] = useState<Date | null>(null);
   const [inspections, setInspections] = useState<Record<string, RepoInspection>>({});
@@ -174,13 +174,13 @@ function App() {
 
         <section className="labPanel" aria-label="Project updates">
           <div>
-            <p className="eyebrow">PROJECT UPDATE · 1 NOVEMBER 2026</p>
-            <h2>Current work and recorded checks</h2>
-            <p>Local AI tools, reproducible build checks and the Seed CPU/debugger harness.
-              ARM64 guest execution is still in development.</p>
+            <p className="eyebrow">PROJECT CATALOGUE · 20 DECEMBER 2026</p>
+            <h2>Explore projects by topic</h2>
+            <p>Find Linux builds, local AI tools and developer utilities. The catalogue
+              links each fork to its upstream project.</p>
           </div>
-          <a href="https://github.com/HenricHuntsman/HenricHuntsman/blob/main/docs/ACTIVITY-CHECK-2026-11-01.md"
-            target="_blank" rel="noopener noreferrer">Read the latest project update ↗</a>
+          <a href="https://github.com/HenricHuntsman/HenricHuntsman/blob/main/docs/PUBLIC-REPOSITORIES-2026-12-20.md"
+            target="_blank" rel="noopener noreferrer">Browse the public catalogue ↗</a>
         </section>
 
         <CompareAndExport owner={OWNER} repositories={repositories} token={token} />
