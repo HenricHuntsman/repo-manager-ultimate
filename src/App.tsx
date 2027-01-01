@@ -105,28 +105,29 @@ function App() {
 
   return (
     <div className="shell">
+      <a className="skipLink" href="#main-content">Skip to content</a>
       <header className="topbar">
         <div className="brand">
-          <span className="brandMark">RF</span>
+          <img className="brandMark" src="./favicon.svg" alt="" width="42" height="42" />
           <div>
             <strong>RepoForge</strong>
             <span>Repository command centre</span>
           </div>
         </div>
-        <button className="scanButton" type="button" onClick={runScan} disabled={scanning}>
+        <button className="scanButton" type="button" onClick={runScan} disabled={scanning} aria-label="Run live scan">
           <span className={scanning ? "spin" : ""} aria-hidden="true">↻</span>
           {scanning ? " Scanning…" : " Run live scan"}
         </button>
       </header>
 
-      <main>
+      <main id="main-content">
         <section className="hero">
           <p className="eyebrow">2027 ENGINEERING · {OWNER}</p>
           <h1>Explore DragonHub projects and verify development progress.</h1>
           <p className="heroCopy">
             A public-first repository catalogue with a dated offline snapshot, live activity, CI inspection, upstream tracking, and safe cleanup planning.
           </p>
-          <p><a href="./dragonhub.html">DragonHub landing &amp; delivery status ↗</a> · <a href="https://github.com/HenricHuntsman">GitHub profile &amp; README ↗</a></p>
+          <p><a href="./dragonhub.html">DragonHub landing &amp; delivery status ↗</a> · <a href="./downloads.html">Development downloads ↗</a> · <a href="https://github.com/HenricHuntsman">GitHub profile &amp; README ↗</a></p>
           <div className={`scanStatus ${scanError ? "error" : ""}`} role="status">
             <span>{scanError ? "!" : "●"}</span>
             <div>

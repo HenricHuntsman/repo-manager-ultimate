@@ -19,7 +19,7 @@ try {
   const files = listPackage(archive).map(file => file.replaceAll("\\", "/"));
   assert.ok(files.some(file => file.endsWith(".js")), "Missing dashboard JavaScript");
   assert.ok(files.some(file => file.endsWith(".css")), "Missing dashboard styles");
-  for (const asset of ["index.html", "dragonhub.html", "dragonhub.css", "dragonhub.js", "dragonhub-snapshot.js", "repoforge-loading.css"]) {
+  for (const asset of ["index.html", "dragonhub.html", "dragonhub.css", "dragonhub.js", "dragonhub-snapshot.js", "repoforge-loading.css", "downloads.html", "favicon.svg", "favicon.ico", "dragonhub-icon-192.png", "dragonhub-icon-512.png", "dragonhub-share.png", "robots.txt", "sitemap.xml", "manifest.webmanifest"]) {
     assert.deepEqual(extractFile(archive, asset), await readFile(`dist/${asset}`), `Archive asset mismatch: ${asset}`);
   }
   const index = await readFile("dist/index.html", "utf8");
