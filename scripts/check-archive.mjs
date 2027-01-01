@@ -19,7 +19,11 @@ try {
   const files = listPackage(archive).map(file => file.replaceAll("\\", "/"));
   assert.ok(files.some(file => file.endsWith(".js")), "Missing dashboard JavaScript");
   assert.ok(files.some(file => file.endsWith(".css")), "Missing dashboard styles");
-  assert.deepEqual(extractFile(archive, "index.html"), await readFile("dist/index.html"));
+  for (const asset of ["index.html", "dragonhub.html", "dragonhub.css", "dragonhub.js", "dragonhub-snapshot.js", "repoforge-loading.css"]) {
+    assert.deepEqual(extractFile(archive, asset), await readFile(`dist/${asset}`), `Archive asset mismatch: ${asset}`);
+  }
+  const index = await readFile("dist/index.html", "utf8");
+  assert.match(index, /href="\.\/repoforge-loading\.css"/, "Startup stylesheet must resolve under a hosting subpath");
   console.log("Dashboard archive round trip passed");
 } finally {
   uncache(archive);

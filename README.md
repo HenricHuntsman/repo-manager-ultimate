@@ -1,4 +1,4 @@
-# RepoForge Dashboard
+# RepoForge Dashboard · 2027
 
 RepoForge is a local-first repository health and cleanup dashboard. It makes active projects, experiments, upstream mirrors, CI state, and cleanup candidates understandable without performing destructive actions.
 
@@ -20,7 +20,11 @@ The [November and December calendar](https://github.com/HenricHuntsman/HenricHun
 
 Optional GitHub Pages publishing requires **Settings → Pages → Source: GitHub Actions**, then a manual run of **Free RepoForge website** on `main`. [Instructions](docs/FREE-WEB-HOSTING.md). No GitHub token or private repo content belongs on public hosting. Public status checks **do not** train models, run local Ollama, or automatically fix code.
 
-The [20 December catalogue](https://github.com/HenricHuntsman/HenricHuntsman/blob/main/docs/PUBLIC-REPOSITORIES-2026-12-20.md) covers 49 selected public repositories. Each bundled signal summarises up to 30 GitHub Actions runs for the displayed commit. Activity labels reflect push dates. Use a live scan to refresh the list and inspect individual projects for current results. Importing a local DragonHub JSON records HTTP observations only; authenticated Forgejo/MCP access and a real ChatGPT tool read need separate verification.
+The bundled 1 January 2027 (UTC) catalogue covers 57 public repositories, rechecked against public metadata and their default-branch commits. The [live GitHub repository list](https://github.com/HenricHuntsman?tab=repositories) is authoritative. Each bundled signal summarises up to 30 GitHub Actions runs for the displayed commit. Activity labels reflect push dates. Use a live scan to refresh the list and inspect individual projects for current results. The landing page keeps a dated snapshot or the last successful live view when GitHub is unavailable, without claiming it is current. The React startup page links directly to the landing page and profile while its scripts load.
+
+[Guardian dev](https://github.com/HenricHuntsman/DragonHub-Guardian/deployments/dev) and [DragonForge OS dev](https://github.com/HenricHuntsman/DragonForge-OS/deployments/dev) delivered source archives with verified checksums. [DragonNova's binary deployment proposal](https://github.com/HenricHuntsman/DragonNova-LLM/pull/5) remains a candidate. Native hardware, boot and production validation are separate. Current hosting publication is not inferred from source or CI.
+
+Importing a local DragonHub JSON records HTTP observations only; authenticated Forgejo/MCP access and a real ChatGPT tool read need separate verification.
 
 ---
 ## Version 0.7

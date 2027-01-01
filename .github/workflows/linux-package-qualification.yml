@@ -10,8 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '22'
           cache: npm
@@ -19,7 +21,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends xvfb xauth libarchive-tools rpm libgtk-3-0 libnss3 libasound2t64 libgbm1 libxtst6 libxss1 libsecret-1-dev libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev
-      - run: npm ci
+      - run: npm ci --no-audit --no-fund
+      - name: Audit high-severity dependencies
+        run: npm audit --audit-level=high
       - run: npm test
       - name: Build Linux packages without publishing
         env:
@@ -42,13 +46,13 @@ jobs:
         run: xvfb-run -a -s "-screen 0 1920x1080x24" "$REPOFORGE_ELECTRON_BINARY" scripts/desktop-smoke.cjs
       - name: Retain desktop evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: desktop-startup-evidence
           path: desktop-evidence/
       - name: Retain packages
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: linux-packages
           path: |

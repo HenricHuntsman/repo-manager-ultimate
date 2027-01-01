@@ -36,7 +36,7 @@ function App() {
   const [scanning, setScanning] = useState(false);
   const [scanMessage, setScanMessage] = useState(() => cachedPublic
     ? `Showing browser-cached public data from ${new Date(cachedPublic.scannedAt).toLocaleString("en-AU")}. Run a scan to refresh.`
-    : `Showing ${seededRepositories.length} selected public repositories checked ${snapshotCheckedAt}. Run a live scan to refresh.`);
+    : `Showing ${seededRepositories.length} public repositories checked ${snapshotCheckedAt}. Run a live scan to refresh.`);
   const [scanError, setScanError] = useState(false);
   const [lastScan, setLastScan] = useState<Date | null>(null);
   const [inspections, setInspections] = useState<Record<string, RepoInspection>>({});
@@ -56,7 +56,7 @@ function App() {
       setScanMessage(`Live scan complete: ${live.length} public repositories loaded.`);
     } catch (error) {
       setScanError(true);
-      setScanMessage(error instanceof Error ? error.message : "The GitHub scan failed.");
+      setScanMessage(`${error instanceof Error ? error.message : "The GitHub scan failed."} Previous public data is retained; try scanning again.`);
     } finally {
       setScanning(false);
     }
@@ -121,13 +121,12 @@ function App() {
 
       <main>
         <section className="hero">
-          <p className="eyebrow">ACCOUNT OVERVIEW · {OWNER}</p>
-          <h1>See repository activity, verify CI, and plan safe improvements.</h1>
+          <p className="eyebrow">2027 ENGINEERING · {OWNER}</p>
+          <h1>Explore DragonHub projects and verify development progress.</h1>
           <p className="heroCopy">
-            A local-first dashboard for repository health, activity, duplicates,
-            upstream tracking, and deliberate cleanup.
+            A public-first repository catalogue with a dated offline snapshot, live activity, CI inspection, upstream tracking, and safe cleanup planning.
           </p>
-          <p><a href="./dragonhub.html">Open DragonHub service status ↗</a></p>
+          <p><a href="./dragonhub.html">DragonHub landing &amp; delivery status ↗</a> · <a href="https://github.com/HenricHuntsman">GitHub profile &amp; README ↗</a></p>
           <div className={`scanStatus ${scanError ? "error" : ""}`} role="status">
             <span>{scanError ? "!" : "●"}</span>
             <div>
@@ -135,10 +134,20 @@ function App() {
               <small>
                 {lastScan
                   ? `Updated ${lastScan.toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit" })}`
-                  : `Public snapshot: ${snapshotCheckedAt}. Use Inspect CI & PRs for workflow history.`}
+                  : cachedPublic ? `A browser-cached public scan is shown until a successful refresh. Use Inspect CI & PRs for workflow history.` : `Public snapshot: ${snapshotCheckedAt}. Use Inspect CI & PRs for workflow history.`}
               </small>
             </div>
           </div>
+        </section>
+
+        <section className="labPanel" aria-label="Development delivery evidence">
+          <div>
+            <p className="eyebrow">JANUARY 2027 · SOURCE DEPLOYMENTS</p>
+            <h2>Two development environments verified</h2>
+            <p><a href="https://github.com/HenricHuntsman/DragonHub-Guardian/deployments/dev">Guardian dev</a> · <a href="https://github.com/HenricHuntsman/DragonForge-OS/deployments/dev">DragonForge OS dev</a> · <a href="https://github.com/HenricHuntsman/DragonNova-LLM/pull/5">DragonNova candidate</a></p>
+            <p>Two source archives passed checksum verification; DragonNova is a proposed binary deployment. This does not establish boot, hardware or production readiness.</p>
+          </div>
+          <a href="./dragonhub.html#progress-title">View evidence ↗</a>
         </section>
 
         <section className="labPanel" aria-label="Free Colab development workbench">
@@ -182,12 +191,11 @@ function App() {
 
         <section className="labPanel" aria-label="Project updates">
           <div>
-            <p className="eyebrow">PROJECT CATALOGUE · 20 DECEMBER 2026</p>
+            <p className="eyebrow">PROJECT CATALOGUE · JANUARY 2027</p>
             <h2>Explore projects by topic</h2>
-            <p>Find Linux builds, local AI tools and developer utilities. The catalogue
-              links each fork to its upstream project.</p>
+            <p>Find Linux builds, local AI tools and developer utilities. The public GitHub repository list is the authoritative current inventory.</p>
           </div>
-          <a href="https://github.com/HenricHuntsman/HenricHuntsman/blob/main/docs/PUBLIC-REPOSITORIES-2026-12-20.md"
+          <a href="https://github.com/HenricHuntsman?tab=repositories"
             target="_blank" rel="noopener noreferrer">Browse the public catalogue ↗</a>
         </section>
 
@@ -229,7 +237,7 @@ function App() {
               {periods.map(key => <option key={key} value={key}>{periodLabel(key, period)}</option>)}
             </select>
             <a href="https://github.com/HenricHuntsman/HenricHuntsman/blob/main/docs/ACTIVITY-CHECK-2026-12-20.md"
-              target="_blank" rel="noopener noreferrer">Commit calendar and changed files ↗</a>
+              target="_blank" rel="noopener noreferrer">Historical 2026 commit calendar ↗</a>
           </div>
 
           <div className="tableHeader">

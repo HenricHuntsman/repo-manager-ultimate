@@ -64,16 +64,16 @@ describe("session-only token UI", () => {
 describe("public Colab workbench access", () => {
   it("starts from a dated public snapshot with the current catalogue", () => {
     render(<App />);
-    expect(screen.getByText("Showing 49 selected public repositories checked 20 December 2026. Run a live scan to refresh.")).toBeInTheDocument();
+    expect(screen.getByText("Showing 57 public repositories checked 1 January 2027 (UTC). Run a live scan to refresh.")).toBeInTheDocument();
     expect(screen.queryByText("Test-New-")).not.toBeInTheDocument();
     expect(screen.queryByText("nEW-tEST")).not.toBeInTheDocument();
-    expect(new Set(repositories.map(repo => repo.name)).size).toBe(49);
+    expect(new Set(repositories.map(repo => repo.name)).size).toBe(57);
     for (const repo of repositories) {
       expect(repo.htmlUrl).toBe(`https://github.com/HenricHuntsman/${repo.name}`);
       expect(repo.checks).toMatch(/^[a-f0-9]{8} · /);
     }
     expect(screen.getByRole("link", { name: /browse the public catalogue/i })).toHaveAttribute("href",
-      "https://github.com/HenricHuntsman/HenricHuntsman/blob/main/docs/PUBLIC-REPOSITORIES-2026-12-20.md");
+      "https://github.com/HenricHuntsman?tab=repositories");
   });
   it("filters last pushes by calendar day and clears the choice on regrouping", async () => {
     const user = userEvent.setup();

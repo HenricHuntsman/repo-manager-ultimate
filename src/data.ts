@@ -1,9 +1,10 @@
 import type { Repository } from "./types";
 
-export const snapshotCheckedAt = "20 December 2026";
+export const snapshotCheckedAt = "1 January 2027 (UTC)";
 
-// Selected public catalogue. Each signal covers at most 30 Actions runs
-// at the recorded default-branch commit. Activity is independent of CI.
+// Public-only catalogue retrieved 1 January 2027 (UTC). Each CI signal covers at most
+// 30 Actions runs for the recorded default-branch commit. Push dates use Melbourne time;
+// neither push activity nor these sampled runs imply production or native hardware readiness.
 export const repositories: Repository[] = [
   {
     "name": "-https-SpidermanTotro.github.io-nebula-ultimate-",
@@ -17,7 +18,7 @@ export const repositories: Repository[] = [
     "health": "review",
     "openPulls": null,
     "checks": "96c8afab · No Actions runs found for this revision.",
-    "recommendation": "Compare related projects before renaming"
+    "recommendation": "Check the project’s local test instructions"
   },
   {
     "name": "4NXCI",
@@ -45,7 +46,7 @@ export const repositories: Repository[] = [
     "health": "healthy",
     "openPulls": null,
     "checks": "ad45cd4c · 1 success",
-    "recommendation": "Review the latest checks before release"
+    "recommendation": "Review exact check scope before release"
   },
   {
     "name": "AgentFoundry-TrinityCore-Studio",
@@ -65,15 +66,15 @@ export const repositories: Repository[] = [
     "name": "anomalyco-opencode-",
     "description": "OpenCode coding agent from the anomalyco project.",
     "language": "TypeScript",
-    "lastActivity": "2026-11-01",
+    "lastActivity": "2026-12-20",
     "stars": 0,
-    "sizeKb": 490382,
+    "sizeKb": 506347,
     "htmlUrl": "https://github.com/HenricHuntsman/anomalyco-opencode-",
     "kind": "upstream",
     "health": "healthy",
     "openPulls": null,
-    "checks": "8474b1be · Latest 30 runs · 1 failure, 28 success, 1 skipped",
-    "recommendation": "Inspect failed jobs before relying on this revision"
+    "checks": "a6d77291 · Latest 30 runs · 28 success, 1 failure, 1 skipped",
+    "recommendation": "Inspect unsuccessful checks before relying on this revision"
   },
   {
     "name": "artcraft",
@@ -95,19 +96,19 @@ export const repositories: Repository[] = [
     "language": "Lua",
     "lastActivity": "2026-12-20",
     "stars": 0,
-    "sizeKb": 44317,
+    "sizeKb": 44316,
     "htmlUrl": "https://github.com/HenricHuntsman/azeroth-pilot-reloaded",
-    "kind": "active",
+    "kind": "upstream",
     "health": "healthy",
     "openPulls": null,
-    "checks": "ced33f72 · 1 skipped",
-    "recommendation": "Inspect failed jobs before relying on this revision"
+    "checks": "ced33f72 · Latest 30 runs · 6 success, 23 failure, 1 skipped",
+    "recommendation": "Inspect unsuccessful checks before relying on this revision"
   },
   {
     "name": "book-publish-forge",
     "description": "Linux desktop tools for preparing books for publication.",
     "language": "JavaScript",
-    "lastActivity": "2026-12-20",
+    "lastActivity": "2027-01-02",
     "stars": 0,
     "sizeKb": 560,
     "htmlUrl": "https://github.com/HenricHuntsman/book-publish-forge",
@@ -115,7 +116,7 @@ export const repositories: Repository[] = [
     "health": "healthy",
     "openPulls": null,
     "checks": "14d694e6 · 1 success",
-    "recommendation": "Review the latest checks before release"
+    "recommendation": "Review exact check scope before release"
   },
   {
     "name": "CivSwitch",
@@ -143,7 +144,7 @@ export const repositories: Repository[] = [
     "health": "healthy",
     "openPulls": null,
     "checks": "c0c43a83 · 2 success, 3 failure, 1 cancelled",
-    "recommendation": "Inspect failed jobs before relying on this revision"
+    "recommendation": "Inspect unsuccessful checks before relying on this revision"
   },
   {
     "name": "continue",
@@ -156,8 +157,8 @@ export const repositories: Repository[] = [
     "kind": "upstream",
     "health": "healthy",
     "openPulls": null,
-    "checks": "6e52efcf · 7 skipped, 2 failure",
-    "recommendation": "Inspect failed jobs before relying on this revision"
+    "checks": "6e52efcf · 2 failure, 7 skipped",
+    "recommendation": "Inspect unsuccessful checks before relying on this revision"
   },
   {
     "name": "cosmic-term",
@@ -174,59 +175,115 @@ export const repositories: Repository[] = [
     "recommendation": "Compare with upstream before syncing"
   },
   {
+    "name": "DragonBox",
+    "description": "Public source repository; inspect the README for scope.",
+    "language": "C",
+    "lastActivity": "2026-12-23",
+    "stars": 0,
+    "sizeKb": 1248495,
+    "htmlUrl": "https://github.com/HenricHuntsman/DragonBox",
+    "kind": "experiment",
+    "health": "healthy",
+    "openPulls": null,
+    "checks": "fed8a78f · 6 success, 4 failure",
+    "recommendation": "Inspect unsuccessful checks before relying on this revision"
+  },
+  {
     "name": "dragonforge-code",
     "description": "Ubuntu launcher for choosing an OpenCode workspace and model backend.",
     "language": "Shell",
     "lastActivity": "2026-12-20",
     "stars": 0,
-    "sizeKb": 1571,
+    "sizeKb": 1575,
     "htmlUrl": "https://github.com/HenricHuntsman/dragonforge-code",
     "kind": "active",
     "health": "healthy",
     "openPulls": null,
-    "checks": "cb660cd1 · No Actions runs found for this revision.",
+    "checks": "50511ecf · No Actions runs found for this revision.",
     "recommendation": "Check the project’s local test instructions"
+  },
+  {
+    "name": "DragonForge-OS",
+    "description": "Experimental Linux-based OS research: QEMU boot validation, network checks, persistence and update tooling. Source-only contributor edition.",
+    "language": "Python",
+    "lastActivity": "2027-01-02",
+    "stars": 0,
+    "sizeKb": 32,
+    "htmlUrl": "https://github.com/HenricHuntsman/DragonForge-OS",
+    "kind": "experiment",
+    "health": "healthy",
+    "openPulls": null,
+    "checks": "feba81fd · 2 success",
+    "recommendation": "Review exact check scope before release"
+  },
+  {
+    "name": "DragonHub-Guardian",
+    "description": "Read-only Linux crash evidence recorder and diagnostic research tools. Alpha contributor edition; no automatic hardware intervention.",
+    "language": "Python",
+    "lastActivity": "2027-01-02",
+    "stars": 0,
+    "sizeKb": 57,
+    "htmlUrl": "https://github.com/HenricHuntsman/DragonHub-Guardian",
+    "kind": "experiment",
+    "health": "healthy",
+    "openPulls": null,
+    "checks": "88c29b3e · 2 success",
+    "recommendation": "Review exact check scope before release"
   },
   {
     "name": "DragonNova-LLM",
     "description": "Qwen inference in x86-64 assembly, with CPU tests and experimental NVIDIA kernels.",
     "language": "Assembly",
-    "lastActivity": "2026-12-20",
-    "stars": 0,
-    "sizeKb": 10217,
+    "lastActivity": "2027-01-02",
+    "stars": 1,
+    "sizeKb": 10244,
     "htmlUrl": "https://github.com/HenricHuntsman/DragonNova-LLM",
     "kind": "active",
     "health": "healthy",
     "openPulls": null,
-    "checks": "4dd01a1d · 5 success, 1 queued",
-    "recommendation": "Check SM120 hardware availability"
+    "checks": "12220638 · 6 success, 1 failure, 1 cancelled",
+    "recommendation": "Inspect unsuccessful checks before relying on this revision"
   },
   {
     "name": "DragonNova-Studio",
     "description": "Linux terminal interface for DragonNova and Ollama backends.",
     "language": "Python",
-    "lastActivity": "2026-12-20",
+    "lastActivity": "2027-01-02",
     "stars": 0,
-    "sizeKb": 42,
+    "sizeKb": 61,
     "htmlUrl": "https://github.com/HenricHuntsman/DragonNova-Studio",
     "kind": "active",
     "health": "healthy",
     "openPulls": null,
-    "checks": "5740f0f3 · 1 success",
-    "recommendation": "Review the latest checks before release"
+    "checks": "5d639baa · 1 success",
+    "recommendation": "Review exact check scope before release"
   },
   {
     "name": "DragonSilicon",
     "description": "Stela-derived research on ARM64 translation and UEFI boot.",
     "language": "Rust",
-    "lastActivity": "2026-12-09",
+    "lastActivity": "2026-12-26",
     "stars": 1,
-    "sizeKb": 437539,
+    "sizeKb": 439330,
     "htmlUrl": "https://github.com/HenricHuntsman/DragonSilicon",
     "kind": "upstream",
     "health": "healthy",
     "openPulls": null,
-    "checks": "89d009b0 · No Actions runs found for this revision.",
+    "checks": "ea2ce69d · No Actions runs found for this revision.",
+    "recommendation": "Compare with upstream before syncing"
+  },
+  {
+    "name": "Emberwing",
+    "description": "The official repository of Mozilla's Firefox web browser.",
+    "language": "JavaScript",
+    "lastActivity": "2026-12-26",
+    "stars": 0,
+    "sizeKb": 5345816,
+    "htmlUrl": "https://github.com/HenricHuntsman/Emberwing",
+    "kind": "upstream",
+    "health": "healthy",
+    "openPulls": null,
+    "checks": "d73893fe · No Actions runs found for this revision.",
     "recommendation": "Compare with upstream before syncing"
   },
   {
@@ -235,13 +292,27 @@ export const repositories: Repository[] = [
     "language": "CSS",
     "lastActivity": "2026-12-20",
     "stars": 0,
-    "sizeKb": 50076,
+    "sizeKb": 50092,
     "htmlUrl": "https://github.com/HenricHuntsman/Fedora-Pop-OSRemix",
     "kind": "active",
     "health": "healthy",
     "openPulls": null,
-    "checks": "26e874c5 · 2 success, 1 in progress",
-    "recommendation": "Check all four image jobs before testing live boot"
+    "checks": "2e4188b0 · 9 success, 7 failure",
+    "recommendation": "Inspect unsuccessful checks before relying on this revision"
+  },
+  {
+    "name": "gbos-x86-port",
+    "description": "Googlebook OS (Android 17, x86_64) on non-supported PCs: GFNI/VNNI emulation module, kernel/initrd/USB boot parts, KVM VM launchers",
+    "language": "Not detected",
+    "lastActivity": "2026-10-14",
+    "stars": 0,
+    "sizeKb": 172,
+    "htmlUrl": "https://github.com/HenricHuntsman/gbos-x86-port",
+    "kind": "upstream",
+    "health": "healthy",
+    "openPulls": null,
+    "checks": "6c426cfc · No Actions runs found for this revision.",
+    "recommendation": "Compare with upstream before syncing"
   },
   {
     "name": "gemini-cli",
@@ -255,21 +326,21 @@ export const repositories: Repository[] = [
     "health": "healthy",
     "openPulls": null,
     "checks": "fb30a658 · 4 skipped",
-    "recommendation": "Compare with upstream before syncing"
+    "recommendation": "Review exact check scope before release"
   },
   {
     "name": "HenricHuntsman",
     "description": "Profile, repository catalogue and dated engineering reports.",
     "language": "Python",
-    "lastActivity": "2026-12-20",
+    "lastActivity": "2027-01-02",
     "stars": 0,
-    "sizeKb": 338,
+    "sizeKb": 405,
     "htmlUrl": "https://github.com/HenricHuntsman/HenricHuntsman",
     "kind": "experiment",
     "health": "healthy",
     "openPulls": null,
-    "checks": "a3f4f515 · 1 success",
-    "recommendation": "Review the latest checks before release"
+    "checks": "fa98f84d · No Actions runs found for this revision.",
+    "recommendation": "Check the project’s local test instructions"
   },
   {
     "name": "https-github.com-SpidermanTotro-genspark-os",
@@ -283,7 +354,7 @@ export const repositories: Repository[] = [
     "health": "review",
     "openPulls": null,
     "checks": "0a32082e · No Actions runs found for this revision.",
-    "recommendation": "Compare related projects before renaming"
+    "recommendation": "Check the project’s local test instructions"
   },
   {
     "name": "Jetdroid-reborm",
@@ -298,6 +369,20 @@ export const repositories: Repository[] = [
     "openPulls": null,
     "checks": "01da938b · No Actions runs found for this revision.",
     "recommendation": "Compare with upstream before syncing"
+  },
+  {
+    "name": "kBuild",
+    "description": "Public source repository; inspect the README for scope.",
+    "language": "C",
+    "lastActivity": "2026-12-23",
+    "stars": 0,
+    "sizeKb": 144755,
+    "htmlUrl": "https://github.com/HenricHuntsman/kBuild",
+    "kind": "active",
+    "health": "healthy",
+    "openPulls": null,
+    "checks": "ea051b7b · No Actions runs found for this revision.",
+    "recommendation": "Check the project’s local test instructions"
   },
   {
     "name": "kilo",
@@ -316,29 +401,29 @@ export const repositories: Repository[] = [
   {
     "name": "kilocode",
     "description": "Kilo coding environment and agent tools.",
-    "language": "Not detected",
-    "lastActivity": "2026-11-19",
+    "language": "TypeScript",
+    "lastActivity": "2026-12-20",
     "stars": 0,
-    "sizeKb": 628851,
+    "sizeKb": 629187,
     "htmlUrl": "https://github.com/HenricHuntsman/kilocode",
     "kind": "upstream",
     "health": "healthy",
     "openPulls": null,
-    "checks": "b3036eb7 · No Actions runs found for this revision.",
-    "recommendation": "Compare with upstream before syncing"
+    "checks": "807d4cd1 · 1 failure, 1 cancelled, 2 skipped",
+    "recommendation": "Inspect unsuccessful checks before relying on this revision"
   },
   {
     "name": "kilocode-legacy",
     "description": "Earlier Kilo Code extension source.",
-    "language": "Not detected",
-    "lastActivity": "2026-08-03",
+    "language": "TypeScript",
+    "lastActivity": "2026-12-20",
     "stars": 0,
-    "sizeKb": 621822,
+    "sizeKb": 553246,
     "htmlUrl": "https://github.com/HenricHuntsman/kilocode-legacy",
     "kind": "upstream",
     "health": "healthy",
     "openPulls": null,
-    "checks": "ae046aca · No Actions runs found for this revision.",
+    "checks": "9993058e · No Actions runs found for this revision.",
     "recommendation": "Compare with upstream before syncing"
   },
   {
@@ -353,7 +438,21 @@ export const repositories: Repository[] = [
     "health": "healthy",
     "openPulls": null,
     "checks": "f26d8270 · 1 success",
-    "recommendation": "Review the latest checks before release"
+    "recommendation": "Review exact check scope before release"
+  },
+  {
+    "name": "LisaAI-DatingApp",
+    "description": "Public source repository; inspect the README for scope.",
+    "language": "Swift",
+    "lastActivity": "2026-11-19",
+    "stars": 0,
+    "sizeKb": 28609,
+    "htmlUrl": "https://github.com/HenricHuntsman/LisaAI-DatingApp",
+    "kind": "experiment",
+    "health": "healthy",
+    "openPulls": null,
+    "checks": "eb1cbc21 · No Actions runs found for this revision.",
+    "recommendation": "Check the project’s local test instructions"
   },
   {
     "name": "llm.asm",
@@ -395,35 +494,35 @@ export const repositories: Repository[] = [
     "health": "healthy",
     "openPulls": null,
     "checks": "ea76733e · 2 success",
-    "recommendation": "Review the latest checks before release"
+    "recommendation": "Review exact check scope before release"
   },
   {
     "name": "mini-AGI",
     "description": "Greenlight experiments in continual learning, checkpointing and recovery.",
     "language": "Python",
     "lastActivity": "2026-11-20",
-    "stars": 1,
+    "stars": 2,
     "sizeKb": 58026,
     "htmlUrl": "https://github.com/HenricHuntsman/mini-AGI",
-    "kind": "active",
+    "kind": "upstream",
     "health": "healthy",
     "openPulls": null,
     "checks": "a600c2a4 · 1 success",
-    "recommendation": "Review the latest checks before release"
+    "recommendation": "Review exact check scope before release"
   },
   {
     "name": "NebulaUltimate",
     "description": "Python desktop prototype with dynamically loaded agents.",
     "language": "Python",
-    "lastActivity": "2026-12-20",
+    "lastActivity": "2027-01-02",
     "stars": 0,
     "sizeKb": 51,
     "htmlUrl": "https://github.com/HenricHuntsman/NebulaUltimate",
     "kind": "active",
     "health": "healthy",
     "openPulls": null,
-    "checks": "5600c259 · 1 success",
-    "recommendation": "Review the latest checks before release"
+    "checks": "5600c259 · 2 success",
+    "recommendation": "Review exact check scope before release"
   },
   {
     "name": "Nexus",
@@ -475,11 +574,11 @@ export const repositories: Repository[] = [
     "stars": 0,
     "sizeKb": 1339,
     "htmlUrl": "https://github.com/HenricHuntsman/opencode",
-    "kind": "active",
+    "kind": "upstream",
     "health": "healthy",
     "openPulls": null,
     "checks": "8e46b164 · 2 success",
-    "recommendation": "Review the latest checks before release"
+    "recommendation": "Review exact check scope before release"
   },
   {
     "name": "QuestMaster-Pro",
@@ -493,7 +592,7 @@ export const repositories: Repository[] = [
     "health": "healthy",
     "openPulls": null,
     "checks": "df0d777d · 1 success",
-    "recommendation": "Review the latest checks before release"
+    "recommendation": "Review exact check scope before release"
   },
   {
     "name": "QuestMasterPro",
@@ -513,7 +612,7 @@ export const repositories: Repository[] = [
     "name": "rabbit-foundry",
     "description": "Rabbit Code workspace for local coding assistance.",
     "language": "Python",
-    "lastActivity": "2026-12-20",
+    "lastActivity": "2027-01-02",
     "stars": 0,
     "sizeKb": 382,
     "htmlUrl": "https://github.com/HenricHuntsman/rabbit-foundry",
@@ -521,7 +620,7 @@ export const repositories: Repository[] = [
     "health": "healthy",
     "openPulls": null,
     "checks": "d49ae73f · 1 success",
-    "recommendation": "Review the latest checks before release"
+    "recommendation": "Review exact check scope before release"
   },
   {
     "name": "rea",
@@ -535,7 +634,7 @@ export const repositories: Repository[] = [
     "health": "healthy",
     "openPulls": null,
     "checks": "f297cfdf · 2 failure",
-    "recommendation": "Inspect failed jobs before relying on this revision"
+    "recommendation": "Inspect unsuccessful checks before relying on this revision"
   },
   {
     "name": "repo-manager-ultimate",
@@ -543,13 +642,13 @@ export const repositories: Repository[] = [
     "language": "TypeScript",
     "lastActivity": "2026-12-20",
     "stars": 0,
-    "sizeKb": 515,
+    "sizeKb": 611,
     "htmlUrl": "https://github.com/HenricHuntsman/repo-manager-ultimate",
     "kind": "active",
     "health": "healthy",
     "openPulls": null,
-    "checks": "12b7484e · 1 success",
-    "recommendation": "Review the latest checks before release"
+    "checks": "6f696ba4 · Latest 30 runs · 21 success, 9 failure",
+    "recommendation": "Inspect unsuccessful checks before relying on this revision"
   },
   {
     "name": "rufus",
@@ -583,15 +682,15 @@ export const repositories: Repository[] = [
     "name": "skai_ap",
     "description": "Ollama terminal assistant with configurable workspaces, local memory and a separate Firefox archive.",
     "language": "Python",
-    "lastActivity": "2026-12-20",
+    "lastActivity": "2027-01-02",
     "stars": 0,
-    "sizeKb": 1623,
+    "sizeKb": 1639,
     "htmlUrl": "https://github.com/HenricHuntsman/skai_ap",
     "kind": "upstream",
     "health": "healthy",
     "openPulls": null,
-    "checks": "8904d6b0 · 1 success",
-    "recommendation": "Review the latest checks before release"
+    "checks": "8904d6b0 · 2 success",
+    "recommendation": "Review exact check scope before release"
   },
   {
     "name": "skorpion_os",
@@ -647,7 +746,21 @@ export const repositories: Repository[] = [
     "health": "healthy",
     "openPulls": null,
     "checks": "34a1ac76 · 2 success, 2 failure, 2 cancelled",
-    "recommendation": "Inspect failed jobs before relying on this revision"
+    "recommendation": "Inspect unsuccessful checks before relying on this revision"
+  },
+  {
+    "name": "virtualbox",
+    "description": "Source code for Oracle VirtualBox",
+    "language": "Not detected",
+    "lastActivity": "2026-12-16",
+    "stars": 0,
+    "sizeKb": 1538492,
+    "htmlUrl": "https://github.com/HenricHuntsman/virtualbox",
+    "kind": "upstream",
+    "health": "healthy",
+    "openPulls": null,
+    "checks": "9bdaee97 · No Actions runs found for this revision.",
+    "recommendation": "Compare with upstream before syncing"
   },
   {
     "name": "Vitruvian",
@@ -655,13 +768,13 @@ export const repositories: Repository[] = [
     "language": "C++",
     "lastActivity": "2026-12-20",
     "stars": 0,
-    "sizeKb": 20364,
+    "sizeKb": 20367,
     "htmlUrl": "https://github.com/HenricHuntsman/Vitruvian",
     "kind": "upstream",
     "health": "healthy",
     "openPulls": null,
-    "checks": "c8ddacdb · 3 success",
-    "recommendation": "Review the latest checks before release"
+    "checks": "1e7b2950 · 3 success",
+    "recommendation": "Review exact check scope before release"
   },
   {
     "name": "wordcraft",
@@ -689,6 +802,6 @@ export const repositories: Repository[] = [
     "health": "healthy",
     "openPulls": null,
     "checks": "968df9ce · 1 success",
-    "recommendation": "Review the latest checks before release"
+    "recommendation": "Review exact check scope before release"
   }
 ];
