@@ -1,7 +1,7 @@
 name: Linux package qualification
 on:
   push:
-    paths: [.github/workflows/linux-package-qualification.yml, package.json, package-lock.json, electron/**, scripts/desktop-smoke.cjs]
+    paths: [.github/workflows/linux-package-qualification.yml, package.json, package-lock.json, electron/**, scripts/desktop-smoke.cjs, scripts/site-smoke.cjs]
   workflow_dispatch:
 permissions:
   contents: read
@@ -44,6 +44,12 @@ jobs:
           sudo chmod 4755 "$REPOFORGE_SANDBOX_HELPER"
       - name: Verify offline Electron window
         run: xvfb-run -a -s "-screen 0 1920x1080x24" "$REPOFORGE_ELECTRON_BINARY" scripts/desktop-smoke.cjs
+      - name: Build and qualify public website at desktop and mobile widths
+        env:
+          VITE_PUBLIC_HOSTED: 'true'
+        run: |
+          npm run build
+          xvfb-run -a -s "-screen 0 1920x1080x24" "$REPOFORGE_ELECTRON_BINARY" scripts/site-smoke.cjs
       - name: Retain desktop evidence
         if: always()
         uses: actions/upload-artifact@v7.0.2
