@@ -5,6 +5,7 @@ import { afterEach, expect, it, vi } from "vitest";
 
 const html = readFileSync(new URL("../public/dragonhub.html", import.meta.url), "utf8");
 const script = readFileSync(process.env.DRAGONHUB_TEST_SCRIPT || new URL("../public/dragonhub.js", import.meta.url), "utf8");
+const snapshotScript = readFileSync(new URL("../public/dragonhub-snapshot.js", import.meta.url), "utf8");
 const windows: JSDOM[] = [];
 afterEach(() => { for (const dom of windows.splice(0)) dom.window.close(); });
 
@@ -104,4 +105,33 @@ it("shows the age of historical observations and never promotes MCP HTTP reachab
   expect(document.querySelector("#report-time")?.textContent).toContain("Historical report");
   expect(document.querySelector('[data-service="mcp"] .detail')?.textContent).toContain("Tool discovery is unverified");
   expect(document.querySelector('[data-service="chatgpt"] .pill')?.textContent).toBe("TO VERIFY");
+});
+
+it("shows the dated public snapshot if GitHub is unavailable and preserves filters", async () => {
+  const dom = new JSDOM(html, { url: "https://example.test/dragonhub.html", runScripts: "outside-only" });
+  windows.push(dom);
+  dom.window.fetch = vi.fn(async () => ({ ok: false, status: 403 })) as unknown as typeof dom.window.fetch;
+  dom.window.eval(snapshotScript);
+  dom.window.eval(script);
+  const doc = dom.window.document;
+  await vi.waitFor(() => expect(doc.querySelector("#reload-repos")?.hasAttribute("disabled")).toBe(false));
+  expect(doc.querySelector("#repos-status")?.textContent).toContain("57 in dated public snapshot");
+  expect(doc.querySelector("#repos-status")?.textContent).toContain("not a live scan");
+  expect(doc.querySelector("#repos-status")?.textContent).toContain("HTTP 403");
+  expect(doc.querySelectorAll(".repo-item")).toHaveLength(18);
+  const search = doc.querySelector<HTMLInputElement>("#repo-search")!;
+  search.value = "DragonHub-Guardian";
+  search.dispatchEvent(new dom.window.Event("input"));
+  expect(doc.querySelectorAll(".repo-item")).toHaveLength(1);
+  expect(doc.querySelector(".repo-name")?.textContent).toContain("DragonHub-Guardian");
+});
+
+it("retains the previous live view if a refresh fails instead of clearing it", async () => {
+  const { document, fetch } = await page([[repository(1)]]);
+  fetch.mockImplementationOnce(async () => { throw new Error("Network unavailable"); });
+  document.querySelector<HTMLButtonElement>("#reload-repos")!.click();
+  await vi.waitFor(() => expect(document.querySelector("#reload-repos")?.hasAttribute("disabled")).toBe(false));
+  expect(document.querySelectorAll(".repo-item")).toHaveLength(1);
+  expect(document.querySelector("#repos-status")?.textContent).toContain("retained from the last successful live scan");
+  expect(document.querySelector("#repos-status")?.textContent).toContain("Network unavailable");
 });

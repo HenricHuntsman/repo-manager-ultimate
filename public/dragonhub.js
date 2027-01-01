@@ -60,9 +60,15 @@
   const more = document.getElementById('show-more-repos');
   if (!grid || !message || !search || !reload || !more) return;
   const owner = 'HenricHuntsman';
-  let repos = [];
+  const snapshot = window.DRAGONHUB_PUBLIC_SNAPSHOT;
+  const isPublic = r => r && r.private === false && typeof r.owner?.login === 'string' &&
+    r.owner.login.toLowerCase() === owner.toLowerCase() && typeof r.name === 'string';
+  let repos = Array.isArray(snapshot?.repositories) ? snapshot.repositories.filter(isPublic) : [];
+  let source = repos.length ? 'snapshot' : 'none';
   let visible = 18;
   let capped = false;
+  let refreshing = false;
+  let failure = '';
 
   function text(tag, value, className) {
     const el = document.createElement(tag);
@@ -89,7 +95,7 @@
       card.append(externalLink(r.name + ' ↗', url, 'repo-name'));
       card.append(text('p', r.description || 'Public source repository; no description provided.', 'repo-description'));
       const when = Date.parse(r.pushed_at || r.updated_at);
-      const date = Number.isFinite(when) ? new Date(when).toLocaleDateString('en-AU', {year:'numeric',month:'short',day:'numeric'}) : 'Unknown';
+      const date = Number.isFinite(when) ? new Date(when).toLocaleDateString('en-AU', {year:'numeric',month:'short',day:'numeric',timeZone:'Australia/Melbourne'}) : 'Unknown';
       card.append(text('small', 'Last push ' + date + ' · CI is a separate check.', 'repo-meta'));
       const branch = typeof r.default_branch === 'string' ? r.default_branch : '';
       card.append(externalLink('Inspect ' + (branch || 'repository') + ' CI ↗', url + '/actions' + (branch ? '?query=' + encodeURIComponent('branch:' + branch) : ''), 'repo-ci'));
@@ -97,18 +103,19 @@
     }
     more.hidden = found.length <= visible;
     more.textContent = 'Show next ' + Math.min(18, Math.max(0, found.length - visible)) + ' repositories';
-    message.textContent = 'Showing ' + Math.min(found.length, visible) + ' of ' + found.length + ' matching public repositories; ' + repos.length + ' loaded from GitHub.' + (capped ? ' Scan capped at 300; browse GitHub for the complete inventory.' : '');
+    const provenance = source === 'live' ? repos.length + ' loaded from GitHub.' : source === 'previous' ? repos.length + ' retained from the last successful live scan; refresh failed.' : source === 'snapshot' ? repos.length + ' in dated public snapshot (' + snapshot.checkedAt + '); not a live scan.' : 'No public repository data available.';
+    message.textContent = 'Showing ' + Math.min(found.length, visible) + ' of ' + found.length + ' matching public repositories; ' + provenance + (capped ? ' Scan capped at 300; browse GitHub for the complete inventory.' : '') + (refreshing ? ' Refreshing public metadata…' : '') + (failure ? ' ' + failure : '');
   }
   async function refresh() {
     reload.disabled = true;
-    more.hidden = true;
-    grid.replaceChildren(text('div', 'Contacting GitHub public API…', 'repo-placeholder'));
-    message.textContent = 'Loading public GitHub metadata…';
+    refreshing = true;
+    failure = '';
+    render();
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 12000);
     try {
       const collected = [];
-      capped = false;
+      let nextCapped = false;
       for (let page = 1; page <= 3; page += 1) {
         const response = await fetch('https://api.github.com/users/' + owner + '/repos?per_page=100&sort=updated&page=' + page, {
           method:'GET', headers:{'Accept':'application/vnd.github+json'}, signal:controller.signal, cache:'no-store', credentials:'omit'
@@ -118,22 +125,23 @@
         if (!Array.isArray(payload)) throw new Error('Unexpected GitHub response');
         collected.push(...payload);
         if (payload.length < 100) break;
-        if (page === 3) capped = true;
+        if (page === 3) nextCapped = true;
       }
       const unique = new Map();
       for (const r of collected) {
-        if (r && r.private === false && typeof r.owner?.login === 'string' &&
-            r.owner.login.toLowerCase() === owner.toLowerCase() && typeof r.name === 'string') unique.set(r.name, r);
+        if (isPublic(r)) unique.set(r.name, r);
       }
       repos = [...unique.values()].sort((a,b) => Date.parse(b.pushed_at || 0) - Date.parse(a.pushed_at || 0));
+      source = 'live';
+      capped = nextCapped;
       visible = 18;
-      render();
     } catch (err) {
-      repos = [];
-      grid.replaceChildren(text('div', 'Public GitHub data is unavailable. Open the inventory on GitHub or try Refresh.', 'repo-placeholder'));
-      message.textContent = err && err.name === 'AbortError' ? 'GitHub timed out; try refreshing.' : String(err.message || 'GitHub request failed');
+      if (source === 'live') source = 'previous';
+      failure = (err && err.name === 'AbortError' ? 'GitHub timed out.' : String(err?.message || 'GitHub request failed.')) + ' Try Refresh or browse GitHub directly.';
     } finally {
       clearTimeout(timer);
+      refreshing = false;
+      render();
       reload.disabled = false;
     }
   }
