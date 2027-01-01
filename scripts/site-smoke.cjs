@@ -38,15 +38,17 @@ app.whenReady().then(async () => {
     await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
     const origin="http://127.0.0.1:"+server.address().port;
     session.defaultSession.webRequest.onBeforeRequest((details,callback)=>callback({cancel:/^https?:/.test(details.url)&&!details.url.startsWith(origin+"/")}));
+    const window=new BrowserWindow({width:1280,height:900,useContentSize:true,show:false,webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,webSecurity:true}});
+    let errors=[];
+    window.webContents.on("console-message",(_e,level,message)=>{const value=typeof level==="object"?level.message:message;if(typeof value==="string"&&/Content Security Policy|Refused to (load|execute|apply)/i.test(value))errors.push(value);});
     for(const [name,url,heading] of [
       ["dashboard","/","Explore DragonHub projects"],
       ["landing","/dragonhub.html","Build locally."],
       ["downloads","/downloads.html","Development downloads."]
     ]){
       for(const [size,width,height] of [["desktop",1280,900],["mobile",390,844]]){
-        const window=new BrowserWindow({width,height,useContentSize:true,show:false,webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,webSecurity:true}});
-        const errors=[];
-        window.webContents.on("console-message",(_e,level,message)=>{if(typeof message==="string"&&/Content Security Policy|Refused to (load|execute|apply)/i.test(message))errors.push(message);});
+        errors=[];
+        window.setContentSize(width,height);
         await window.loadURL(origin+url);
         await new Promise(resolve=>setTimeout(resolve,850));
         const details=await window.webContents.executeJavaScript(`({
@@ -70,7 +72,6 @@ app.whenReady().then(async () => {
         assert.ok(!image.isEmpty(),"Empty browser capture");
         fs.writeFileSync(path.join(out,name+"-"+size+".png"),image.toPNG());
         report.views.push({name,size,...details});
-        window.destroy();
       }
     }
     finish(0);
