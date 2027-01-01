@@ -47,12 +47,20 @@ class DragonHubExportTests(unittest.TestCase):
         root = FILE.parents[1] / "public"
         html = (root / "dragonhub.html").read_text()
         class Policies(HTMLParser):
-            policies = []
+            def __init__(self):
+                super().__init__()
+                self.policies = []
+                self.scripts = []
+                self.stylesheets = []
 
             def handle_starttag(self, tag, attrs):
                 values = dict(attrs)
                 if tag == "meta" and values.get("http-equiv", "").lower() == "content-security-policy":
                     self.policies.append(values["content"])
+                if tag == "script":
+                    self.scripts.append(values.get("src"))
+                if tag == "link" and values.get("rel") == "stylesheet":
+                    self.stylesheets.append(values.get("href"))
 
         parsed = Policies()
         parsed.feed(html)
@@ -63,10 +71,15 @@ class DragonHubExportTests(unittest.TestCase):
         self.assertEqual(directives["script-src"], {"'self'"})
         self.assertEqual(directives["form-action"], {"'none'"})
         self.assertEqual(directives["base-uri"], {"'none'"})
-        self.assertIn("src=\"/dragonhub.js\"", html)
-        self.assertIn('href="/dragonhub.css"', html)
-        self.assertTrue((root / "dragonhub.js").is_file())
-        self.assertTrue((root / "dragonhub.css").is_file())
+        # Exact same-origin, relative paths keep the landing page portable under
+        # a subpath. Require the snapshot before the live script; no inline or
+        # remote script tags are allowed, and every named asset must exist.
+        self.assertEqual(parsed.scripts, ["./dragonhub-snapshot.js", "./dragonhub.js"])
+        self.assertEqual(parsed.stylesheets, ["./dragonhub.css"])
+        self.assertEqual(directives["style-src"], {"'self'"})
+        self.assertEqual(directives["img-src"], {"'self'", "data:"})
+        for asset in parsed.scripts + parsed.stylesheets:
+            self.assertTrue((root / asset).is_file(), asset)
 
 
 if __name__ == "__main__":
