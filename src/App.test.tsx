@@ -92,7 +92,7 @@ describe("public Colab workbench access", () => {
   it("offers an optional temporary Colab build without implying always-on hosting", () => {
     render(<App />);
     expect(screen.getByRole("region", { name: "Free Colab development workbench" })).toBeInTheDocument();
-    const open = screen.getByRole("link", { name: /open free colab workbench/i });
+    const open = screen.getByRole("link", { name: /open dragonhub repo studio in colab/i });
     expect(open).toHaveAttribute("href", "https://colab.research.google.com/github/HenricHuntsman/repo-manager-ultimate/blob/main/colab/RepoForge_Greenlight_Workbench.ipynb");
     expect(open).toHaveAttribute("rel", "noopener noreferrer");
     expect(screen.getByText(/colab is not a 24\/7 host/i)).toBeInTheDocument();
