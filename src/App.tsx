@@ -154,7 +154,7 @@ function App() {
         <section className="labPanel" aria-label="Free Colab development workbench">
           <div>
             <p className="eyebrow">OPTIONAL FREE DEVELOPMENT LAB</p>
-            <h2>Run RepoForge in a temporary Colab session</h2>
+            <h2>DragonHub Repo Studio</h2>
             <p>Rebuild the same public dashboard, run tests and preview it from a browser.
               Greenlight report checks are optional and read-only. Colab is not a 24/7 host.</p>
           </div>
@@ -162,7 +162,7 @@ function App() {
             href="https://colab.research.google.com/github/HenricHuntsman/repo-manager-ultimate/blob/main/colab/RepoForge_Greenlight_Workbench.ipynb"
             target="_blank"
             rel="noopener noreferrer"
-          >Open free Colab workbench ↗</a>
+          >Open DragonHub Repo Studio in Colab ↗</a>
         </section>
 
         {!PUBLIC_HOSTED && (

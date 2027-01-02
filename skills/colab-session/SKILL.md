@@ -3,7 +3,7 @@ name: colab-session
 description: Run an opt-in temporary Colab build or Greenlight recovery test using free-tier resources without exposing secrets.
 ---
 
-# Temporary Colab session
+# DragonHub Repo Studio in Colab
 
 ## Read-only website work
 1. Open `colab/RepoForge_Greenlight_Workbench.ipynb` and confirm its source branch.

@@ -9,7 +9,7 @@ const items: Array<{
   href: string;
 }> = [
   {
-    name: "RepoForge on Colab",
+    name: "DragonHub Repo Studio",
     group: "build",
     mode: "Temporary CPU session",
     note: "Build, test and preview the open-source web dashboard in a notebook; Colab can disconnect.",

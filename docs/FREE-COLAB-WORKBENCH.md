@@ -1,8 +1,8 @@
-# Free RepoForge + Greenlight Colab workbench
+# DragonHub Repo Studio
 
 ## What it does
 
-[Open RepoForge + Greenlight notebook in Colab](https://colab.research.google.com/github/HenricHuntsman/repo-manager-ultimate/blob/main/colab/RepoForge_Greenlight_Workbench.ipynb)
+[Open DragonHub Repo Studio in Colab](https://colab.research.google.com/github/HenricHuntsman/repo-manager-ultimate/blob/main/colab/RepoForge_Greenlight_Workbench.ipynb)
 
 This is a **homegrown, no-paid-API-required** companion to the existing [RepoForge website](https://repoforge-dashboard.vercel.app). It builds the public React/Vite dashboard, runs its tests, previews the locally built site in a temporary Colab session, and obtains a *read-only public GitHub metadata* snapshot. Colab itself has free-tier usage limits and session expiry; this is not an always-on server or free GPU guarantee.
 
